@@ -97,6 +97,20 @@ within the same call. Yet none of x402's EVM methods use it. 3009's transfer, Pe
 x402's proxy, and ERC-7710 delegations all move funds to the payee from outside it, even though
 a `receive` method is exactly the kind of scheme x402's extensibility allows for.
 
+The fourth was the price itself, and it's the oldest problem in payments. A 402 names a price,
+but nothing in x402 says how long that price holds, or ties the payment that answers it back to
+it. The [specification](https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md)
+has no quote id, no expiry on the price and no nonce from the server, and the only thing that
+comes back is `accepted`, the requirement the client chose, echoed in its payment, which nothing
+says the server has to check it ever issued. Our price is gas, which moves every block, so the
+price a payment is checked against can be higher than the one quoted a moment before. All we can
+do then is answer with another 402 at the new amount, and the client signs again, but nothing in
+that second 402 says it's about the first payment, or whether the first will ever be taken.
+That's the whole point of a quote, or a pro-forma invoice. It names itself, says what it's for
+and when it lapses, and while the issuer can still turn a payment down, it's a gentleman's
+agreement that the price holds until then. It's what lets a payment refer back to what it's
+paying for, and a retry mean something.
+
 Facilitators show up in one more place, which is discovery. The Bazaar, x402's discovery
 service, is built by facilitators from the payments they settle, so a resource only gets listed
 by settling through one, and the facilitator that most clients' Bazaar searches index from
@@ -109,7 +123,11 @@ built into how the ecosystem grows.
 
 None of this needs x402 to change shape, and each fix works with x402 as it is on the wire.
 Clients could derive the authorization's nonce from the request, so the payment is bound to it
-and a retry is recognisably the same purchase. Servers could answer a paid request with a
+and a retry is recognisably the same purchase. Servers could put their own quote in each
+requirement's `extra`, with an id, an expiry and a MAC over the price and the request, and since
+`accepted` brings it back, a server can tell its own quote, still valid, from one it never made,
+and keep to the price it gave. Derive the nonce from that quote too, and the signature commits
+to it. Servers could answer a paid request with a
 handle, like a receipt, and report the outcome once it exists. A `receive` scheme would let the
 payee contract collect the payment within its own call. And resources could declare themselves
 for discovery, with the metadata x402 already has (the `bazaar` extension) and a discovery API

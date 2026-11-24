@@ -19,6 +19,12 @@ momentum and the scenes, not from leaving the technical detail out.
   not fade into impersonal explanation after the opening. Words like "frustrating", "I still
   think" and "embarrassingly ordinary" do this work. Don't put feelings or opinions in the
   author's mouth that they haven't expressed.
+- **Perverse incentives, the running thread.** The posts keep coming back to how incentives shape
+  what gets built: the bundler economy depending on the gap it fills, a facilitator's API key
+  becoming the lock-in, TORN holders voting themselves a fee on every withdrawal. Make the
+  incentive explicit (who decides, who earns, who pays), rather than calling it greed. Capture
+  is mostly built from well-reasoned, sensible technical decisions, each defensible on its own,
+  so give each decision's reasons before showing where the decisions lead together.
 - **Talk to the reader.** "You" in a scenario ("say you've got some USDT…") is more natural than
   "a user", and brings the reader into the problem.
 - **Generous first.** Say what the thing does well, and why people use it, before what's wrong with
@@ -164,3 +170,10 @@ A centre-embedded sentence and an orphaned conclusion, then joined up:
 
 Every claim links to a public source that we've actually read. Don't cite internal docs, plans or
 files, and drop any claim whose source can't be retrieved.
+
+Documents (an EIP, a pricing page, another post) are linked on the words in the prose. Exact
+references, such as source code, a contract read or a configuration file, go in a list at the
+end of the section instead, each naming what it is and what it shows, so the reader knows what
+they're looking at: "[tornado-relayer 4.1.6, `src/worker.js` line 105](…), `queue.process`,
+which takes jobs one at a time". Pin code links to a commit, give line numbers, and say which
+block a contract was read at. Never trail a bare link after a paragraph.

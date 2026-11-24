@@ -134,3 +134,15 @@
 .md-header__home {
   color: inherit;
 }
+
+/* on a phone the theme hides the previous post's title, leaving the latest post a bare arrow;
+   both titles shown instead, the links one under the other */
+@media screen and (max-width: 44.984375em) {
+  .md-footer__inner {
+    flex-direction: column;
+  }
+
+  .md-footer__link--prev .md-footer__title {
+    display: block;
+  }
+}
