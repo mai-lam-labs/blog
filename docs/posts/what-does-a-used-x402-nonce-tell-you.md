@@ -9,6 +9,10 @@ slug: what-does-a-used-x402-nonce-tell-you
 
 # What does a used x402 nonce tell you?
 
+*Updated 17 December 2026: the design described here shipped in
+[v0.4.0](https://github.com/mai-lam-labs/x402-payto-split/releases/tag/v0.4.0) of the split scheme.
+The one change is that the merchant now sets the intent salt and the client signs it as given.*
+
 Pat Helland has an example about retries that I keep coming back to. In
 [Idempotence Is Not a Medical Condition](https://doi.org/10.1145/2160718.2160734) he points out
 that "withdrawing $1,000,000,000 is not idempotent", whereas "processing withdrawal ‘XYZ’ for
